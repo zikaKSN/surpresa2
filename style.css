@@ -1,0 +1,158 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  height: 100vh;
+  background: linear-gradient(135deg, #d4ebff, #f0f8ff);
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Fundo com corações flutuantes */
+.hearts-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Corações flutuantes */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatHearts 10s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatHearts {
+  0% {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+/* Container principal */
+.garden-container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 40px 25px;
+  border-radius: 25px;
+  box-shadow: 0 0 25px rgba(135, 206, 250, 0.4);
+  width: 90%;
+  max-width: 480px;
+}
+
+/* Título */
+h1 {
+  color: #3a8dde;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+/* Subtítulo */
+.subtitle {
+  color: #5f9ecf;
+  margin-bottom: 25px;
+  font-size: 0.95rem;
+}
+
+/* Caixa de mensagem */
+.message-box {
+  min-height: 80px;
+  font-size: 1.3rem;
+  color: #2a6fb3;
+  margin-bottom: 25px;
+}
+
+/* Botão principal */
+.bloom-btn {
+  background: linear-gradient(45deg, #89cff0, #5fa8d3);
+  border: none;
+  border-radius: 30px;
+  padding: 14px 35px;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(100, 149, 237, 0.3);
+}
+
+.bloom-btn:hover {
+  transform: scale(1.07);
+  background: linear-gradient(45deg, #5fa8d3, #3a8dde);
+}
+
+/* Flores animadas */
+.flower {
+  position: absolute;
+  animation: bloom 4s ease-out forwards;
+  font-size: 25px;
+}
+
+@keyframes bloom {
+  0% {
+    transform: scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5) rotate(360deg);
+    opacity: 0;
+    top: -50px;
+  }
+}
+
+/* Efeito de digitação */
+#typed-message {
+  border-right: 3px solid #3a8dde;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* Canvas do confete */
+#confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Responsivo */
+@media (max-width: 500px) {
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .bloom-btn {
+    font-size: 1rem;
+    padding: 10px 25px;
+  }
+}
